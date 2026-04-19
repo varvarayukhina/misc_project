@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Госпитализация — MIS-C БД{% endblock %}
+{% block content %}
+<a href="/patients/{{ patient.id }}" class="back-link">← Пациент {{ patient.patient_code }}</a>
+<h1>{{ 'Редактировать госпитализацию' if hosp else 'Добавить госпитализацию' }}</h1>
+<p style="color:#718096; margin-bottom:18px;">Пациент: <strong>{{ patient.patient_code }}</strong>, {{ patient.age }} лет</p>
+
+<div class="card">
+  <form method="post">
+    <div class="form-grid">
+      <div>
+        <label>Дата поступления *</label>
+        <input type="date" name="admission_date" value="{{ data.get('admission_date', '') }}" required>
+      </div>
+      <div>
+        <label>Дата выписки</label>
+        <input type="date" name="discharge_date" value="{{ data.get('discharge_date', '') }}">
+      </div>
+      <div>
+        <label>Тяжесть *</label>
+        <select name="severity" required>
+          <option value="">— выберите —</option>
+          <option value="mild" {% if data.get('severity') == 'mild' %}selected{% endif %}>Лёгкая (mild)</option>
+          <option value="moderate" {% if data.get('severity') == 'moderate' %}selected{% endif %}>Средняя (moderate)</option>
+          <option value="severe" {% if data.get('severity') == 'severe' %}selected{% endif %}>Тяжёлая (severe)</option>
+        </select>
+      </div>
+      <div>
+        <label>Переведён в ОРИТ</label>
+        <select name="icu_required">
+          <option value="no" {% if data.get('icu_required', 'no') == 'no' %}selected{% endif %}>Нет</option>
+          <option value="yes" {% if data.get('icu_required') == 'yes' %}selected{% endif %}>Да</option>
+        </select>
+      </div>
+      <div>
+        <label>Лихорадка</label>
+        <select name="fever">
+          <option value="yes" {% if data.get('fever', 'yes') == 'yes' %}selected{% endif %}>Да</option>
+          <option value="no" {% if data.get('fever') == 'no' %}selected{% endif %}>Нет</option>
+        </select>
+      </div>
+      <div>
+        <label>Исход</label>
+        <select name="outcome">
+          <option value="recovered" {% if data.get('outcome', 'recovered') == 'recovered' %}selected{% endif %}>Выздоровление</option>
+          <option value="complications" {% if data.get('outcome') == 'complications' %}selected{% endif %}>Осложнения</option>
+          <option value="transferred" {% if data.get('outcome') == 'transferred' %}selected{% endif %}>Перевод</option>
+        </select>
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary">{{ 'Сохранить' if hosp else 'Добавить' }}</button>
+    <a href="/patients/{{ patient.id }}" class="btn" style="background:#e2e8f0; color:#4a5568; margin-left:10px;">Отмена</a>
+  </form>
+</div>
+{% endblock %}

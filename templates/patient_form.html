@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Редактировать' if patient else 'Добавить пациента' }} — MIS-C БД{% endblock %}
+{% block content %}
+<a href="/patients" class="back-link">← Список пациентов</a>
+<h1>{{ 'Редактировать пациента' if patient else 'Добавить пациента' }}</h1>
+
+<div class="card">
+  <form method="post">
+    <div class="form-grid">
+      <div>
+        <label>Код пациента *</label>
+        <input type="text" name="patient_code" value="{{ data.get('patient_code', '') }}" placeholder="MIS001" required>
+      </div>
+      <div>
+        <label>Пол *</label>
+        <select name="sex" required>
+          <option value="">— выберите —</option>
+          <option value="male" {% if data.get('sex') == 'male' %}selected{% endif %}>Мужской</option>
+          <option value="female" {% if data.get('sex') == 'female' %}selected{% endif %}>Женский</option>
+        </select>
+      </div>
+      <div>
+        <label>Возраст (лет) *</label>
+        <input type="number" name="age" value="{{ data.get('age', '') }}" min="0" max="18" required>
+      </div>
+      <div>
+        <label>Диагноз</label>
+        <input type="text" name="diagnosis" value="{{ data.get('diagnosis', 'MIS-C') }}">
+      </div>
+      <div>
+        <label>COVID в анамнезе</label>
+        <select name="covid_history">
+          <option value="yes" {% if data.get('covid_history', 'yes') == 'yes' %}selected{% endif %}>Да</option>
+          <option value="no" {% if data.get('covid_history') == 'no' %}selected{% endif %}>Нет</option>
+        </select>
+      </div>
+      <div>
+        <label>Дней после COVID</label>
+        <input type="number" name="days_after_covid" value="{{ data.get('days_after_covid', '') }}" min="0">
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary">{{ 'Сохранить изменения' if patient else 'Добавить пациента' }}</button>
+    <a href="/patients" class="btn" style="background:#e2e8f0; color:#4a5568; margin-left:10px;">Отмена</a>
+  </form>
+</div>
+{% endblock %}

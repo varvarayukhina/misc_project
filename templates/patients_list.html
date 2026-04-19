@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Пациенты — MIS-C БД{% endblock %}
+{% block content %}
+<div class="section-header">
+  <h1>Список пациентов</h1>
+  <a href="/patients/add" class="btn btn-primary">+ Добавить пациента</a>
+</div>
+
+<div class="card" style="padding: 16px 24px;">
+  <form method="get" style="display:flex; gap: 12px; align-items: flex-end;">
+    <div style="flex:1">
+      <label>Поиск по коду</label>
+      <input name="search" value="{{ search }}" placeholder="Например: MIS001" style="margin-bottom:0">
+    </div>
+    <div>
+      <label>Пол</label>
+      <select name="sex" style="margin-bottom:0">
+        <option value="">Все</option>
+        <option value="male" {% if sex_filter == 'male' %}selected{% endif %}>Мужской</option>
+        <option value="female" {% if sex_filter == 'female' %}selected{% endif %}>Женский</option>
+      </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Найти</button>
+    <a href="/patients" class="btn" style="background:#e2e8f0; color:#4a5568;">Сбросить</a>
+  </form>
+</div>
+
+<div class="card">
+  {% if patients %}
+  <table>
+    <thead>
+      <tr>
+        <th>Код</th>
+        <th>Пол</th>
+        <th>Возраст</th>
+        <th>Диагноз</th>
+        <th>COVID в анамнезе</th>
+        <th>Госпитализаций</th>
+        <th>Действия</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in patients %}
+      <tr>
+        <td><a href="/patients/{{ p.id }}" style="color:#2b6cb0; font-weight:600;">{{ p.patient_code }}</a></td>
+        <td>{{ 'Жен.' if p.sex == 'female' else 'Муж.' }}</td>
+        <td>{{ p.age }} лет</td>
+        <td>{{ p.diagnosis }}</td>
+        <td>{{ p.covid_history }}</td>
+        <td>{{ p.hospitalizations | length }}</td>
+        <td style="white-space:nowrap;">
+          <a href="/patients/{{ p.id }}/edit" class="btn btn-primary btn-sm">Изменить</a>
+          <form method="post" action="/patients/{{ p.id }}/delete" style="display:inline;" onsubmit="return confirm('Удалить пациента {{ p.patient_code }}?')">
+            <button type="submit" class="btn btn-danger btn-sm">Удалить</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p style="color:#718096;">Пациенты не найдены.</p>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Главная — MIS-C БД{% endblock %}
+{% block content %}
+<h1>База данных пациентов с MIS-C</h1>
+
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="number">{{ total_patients }}</div>
+    <div class="label">Пациентов</div>
+  </div>
+  <div class="stat-card">
+    <div class="number">{{ total_hosp }}</div>
+    <div class="label">Госпитализаций</div>
+  </div>
+  <div class="stat-card">
+    <div class="number">{{ icu_count }}</div>
+    <div class="label">Поступили в ОРИТ</div>
+  </div>
+  <div class="stat-card">
+    <div class="number">{{ total_labs }}</div>
+    <div class="label">Записей анализов</div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Средние лабораторные показатели</h2>
+  <table>
+    <thead>
+      <tr><th>Показатель</th><th>Среднее значение</th><th>Норма (справочно)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>СРБ (mg/L)</td><td><strong>{{ avg_crp }}</strong></td><td>&lt; 5</td></tr>
+      <tr><td>Ферритин (ng/mL)</td><td><strong>{{ avg_ferritin }}</strong></td><td>30–300</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2>Распределение по тяжести</h2>
+  <table>
+    <thead>
+      <tr><th>Тяжесть</th><th>Количество госпитализаций</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><span class="badge badge-mild">Лёгкая (mild)</span></td><td>{{ severity_counts.mild }}</td></tr>
+      <tr><td><span class="badge badge-moderate">Средняя (moderate)</span></td><td>{{ severity_counts.moderate }}</td></tr>
+      <tr><td><span class="badge badge-severe">Тяжёлая (severe)</span></td><td>{{ severity_counts.severe }}</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<a href="/patients" class="btn btn-primary">Перейти к списку пациентов</a>
+{% endblock %}

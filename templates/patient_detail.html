@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}{{ patient.patient_code }} — MIS-C БД{% endblock %}
+{% block content %}
+<a href="/patients" class="back-link">← Список пациентов</a>
+
+<div class="section-header">
+  <h1>Пациент {{ patient.patient_code }}</h1>
+  <div>
+    <a href="/patients/{{ patient.id }}/edit" class="btn btn-primary btn-sm">Редактировать</a>
+    <form method="post" action="/patients/{{ patient.id }}/delete" style="display:inline;" onsubmit="return confirm('Удалить пациента?')">
+      <button type="submit" class="btn btn-danger btn-sm">Удалить</button>
+    </form>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Основные данные</h2>
+  <table>
+    <tr><th>Код пациента</th><td>{{ patient.patient_code }}</td></tr>
+    <tr><th>Пол</th><td>{{ 'Женский' if patient.sex == 'female' else 'Мужской' }}</td></tr>
+    <tr><th>Возраст</th><td>{{ patient.age }} лет</td></tr>
+    <tr><th>Диагноз</th><td>{{ patient.diagnosis }}</td></tr>
+    <tr><th>COVID в анамнезе</th><td>{{ patient.covid_history }}</td></tr>
+    <tr><th>Дней после COVID</th><td>{{ patient.days_after_covid or '—' }}</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <div class="section-header">
+    <h2>Госпитализации ({{ patient.hospitalizations | length }})</h2>
+    <a href="/patients/{{ patient.id }}/hospitalizations/add" class="btn btn-primary btn-sm">+ Добавить</a>
+  </div>
+  {% if patient.hospitalizations %}
+  <table>
+    <thead>
+      <tr><th>Поступление</th><th>Выписка</th><th>Тяжесть</th><th>ОРИТ</th><th>Лихорадка</th><th>Исход</th><th>Анализов</th><th>Действия</th></tr>
+    </thead>
+    <tbody>
+      {% for h in patient.hospitalizations %}
+      <tr>
+        <td>{{ h.admission_date }}</td>
+        <td>{{ h.discharge_date or '—' }}</td>
+        <td>
+          <span class="badge badge-{{ h.severity }}">{{ h.severity }}</span>
+        </td>
+        <td><span class="badge badge-{{ h.icu_required }}">{{ h.icu_required }}</span></td>
+        <td>{{ h.fever }}</td>
+        <td>{{ h.outcome }}</td>
+        <td>{{ h.lab_results | length }}</td>
+        <td style="white-space:nowrap;">
+          <a href="/hospitalizations/{{ h.id }}/edit" class="btn btn-primary btn-sm">Изм.</a>
+          <a href="/hospitalizations/{{ h.id }}/labs/add" class="btn btn-sm" style="background:#48bb78;color:#fff;">+ Анализ</a>
+          <form method="post" action="/hospitalizations/{{ h.id }}/delete" style="display:inline;" onsubmit="return confirm('Удалить госпитализацию?')">
+            <button type="submit" class="btn btn-danger btn-sm">Удл.</button>
+          </form>
+        </td>
+      </tr>
+
+      {% if h.lab_results %}
+      <tr>
+        <td colspan="8" style="padding: 0 12px 12px 12px; background:#f7fafc;">
+          <div style="font-size:13px; font-weight:600; color:#4a5568; margin: 8px 0 6px;">Лабораторные показатели:</div>
+          <table style="font-size:13px;">
+            <thead>
+              <tr>
+                <th>Дата</th><th>СРБ</th><th>Ферритин</th><th>D-димер</th>
+                <th>Тромбоциты</th><th>Лимфоциты</th><th>Лейкоциты</th>
+                <th>Креатинин</th><th>Тропонин</th><th>Действия</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for lab in h.lab_results %}
+              <tr>
+                <td>{{ lab.test_date or '—' }}</td>
+                <td>{{ lab.crp or '—' }}</td>
+                <td>{{ lab.ferritin or '—' }}</td>
+                <td>{{ lab.d_dimer or '—' }}</td>
+                <td>{{ lab.platelets or '—' }}</td>
+                <td>{{ lab.lymphocytes or '—' }}</td>
+                <td>{{ lab.leukocytes or '—' }}</td>
+                <td>{{ lab.creatinine or '—' }}</td>
+                <td>{{ lab.troponin or '—' }}</td>
+                <td style="white-space:nowrap;">
+                  <a href="/labs/{{ lab.id }}/edit" class="btn btn-primary btn-sm">Изм.</a>
+                  <form method="post" action="/labs/{{ lab.id }}/delete" style="display:inline;" onsubmit="return confirm('Удалить анализ?')">
+                    <button type="submit" class="btn btn-danger btn-sm">Уд.</button>
+                  </form>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      {% endif %}
+
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p style="color:#718096;">Нет госпитализаций. <a href="/patients/{{ patient.id }}/hospitalizations/add">Добавить</a></p>
+  {% endif %}
+</div>
+{% endblock %}

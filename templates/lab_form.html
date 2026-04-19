@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Анализы — MIS-C БД{% endblock %}
+{% block content %}
+<a href="/patients/{{ hosp.patient_id }}" class="back-link">← Пациент</a>
+<h1>{{ 'Редактировать анализ' if lab else 'Добавить анализ' }}</h1>
+<p style="color:#718096; margin-bottom:18px;">Госпитализация с {{ hosp.admission_date }}, тяжесть: {{ hosp.severity }}</p>
+
+<div class="card">
+  <form method="post">
+    <div style="margin-bottom:14px;">
+      <label>Дата анализа</label>
+      <input type="date" name="test_date" value="{{ data.get('test_date', '') }}" style="max-width:220px;">
+    </div>
+    <div class="form-grid">
+      <div>
+        <label>СРБ (mg/L) — норма &lt;5</label>
+        <input type="number" step="0.1" name="crp" value="{{ data.get('crp', '') }}" placeholder="Например: 120">
+      </div>
+      <div>
+        <label>Ферритин (ng/mL) — норма 30–300</label>
+        <input type="number" step="0.1" name="ferritin" value="{{ data.get('ferritin', '') }}" placeholder="Например: 800">
+      </div>
+      <div>
+        <label>D-димер (mg/L FEU) — норма &lt;0.5</label>
+        <input type="number" step="0.01" name="d_dimer" value="{{ data.get('d_dimer', '') }}" placeholder="Например: 2.5">
+      </div>
+      <div>
+        <label>Тромбоциты (×10⁹/L) — норма 150–400</label>
+        <input type="number" step="0.1" name="platelets" value="{{ data.get('platelets', '') }}" placeholder="Например: 180">
+      </div>
+      <div>
+        <label>Лимфоциты (×10⁹/L) — норма 1–4</label>
+        <input type="number" step="0.01" name="lymphocytes" value="{{ data.get('lymphocytes', '') }}" placeholder="Например: 0.8">
+      </div>
+      <div>
+        <label>Лейкоциты (×10⁹/L) — норма 4–11</label>
+        <input type="number" step="0.1" name="leukocytes" value="{{ data.get('leukocytes', '') }}" placeholder="Например: 12">
+      </div>
+      <div>
+        <label>Креатинин (umol/L) — норма &lt;100</label>
+        <input type="number" step="0.1" name="creatinine" value="{{ data.get('creatinine', '') }}" placeholder="Например: 70">
+      </div>
+      <div>
+        <label>Тропонин (ng/mL) — норма &lt;0.04</label>
+        <input type="number" step="0.001" name="troponin" value="{{ data.get('troponin', '') }}" placeholder="Например: 0.15">
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary">{{ 'Сохранить' if lab else 'Добавить анализ' }}</button>
+    <a href="/patients/{{ hosp.patient_id }}" class="btn" style="background:#e2e8f0; color:#4a5568; margin-left:10px;">Отмена</a>
+  </form>
+</div>
+{% endblock %}
