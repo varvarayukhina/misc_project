@@ -1,0 +1,3 @@
+from schemas.patient import PATIENT_FIELDS, validate_patient
+from schemas.hospitalization import HOSPITALIZATION_FIELDS, validate_hospitalization
+from schemas.lab_result import LAB_FIELDS, validate_lab_result
